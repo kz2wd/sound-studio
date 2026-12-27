@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  font: 15px system-ui, sans-serif;
+  background: #11191c;
+  color: #ecf1ed;
+  --line: #ffffff19;
+  --muted: #a5b5b6;
+}
+body { margin: 0; overflow: hidden; user-select: none; }
+header, footer, .row, nav { display: flex; align-items: center; gap: 12px; }
+header, footer { padding: 0 4vw; position: fixed; inset-inline: 0; }
+header { height: 64px; border-bottom: 1px solid var(--line); background: #141e21; }
+header strong { font-size: 18px; letter-spacing: -.6px; }
+header > span { border-left: 1px solid #435053; padding-left: 14px; color: var(--muted); }
+header small, #close { margin-left: auto; }
+small, footer { font-size: 13px; color: var(--muted); }
+button {
+  color: inherit; font: inherit; background: transparent; cursor: pointer;
+  padding: 0; border: none; border-radius: 10px; min-width: 40px; height: 40px;
+}
+button:hover { background: var(--line); }
+:focus-visible { outline: 2px solid #fff; }
+#map {
+  position: fixed; inset: 65px 0 0; overflow: clip; touch-action: none; cursor: grab;
+  background-image: radial-gradient(#90b7bd35 1px, transparent 1.3px), radial-gradient(ellipse, #1c2b2e, #101619);
+}
+#map:active { cursor: grabbing; }
+#world { position: absolute; top: 50%; left: 50%; transform-origin: 0 0; }
+.sound {
+  position: absolute; width: 130px; height: 96px; transform: translate(-50%, -36px);
+  font-weight: 500; text-shadow: 0 1px 4px #000;
+}
+.sound:is(:hover, [aria-pressed=true]) { color: var(--tone); background: none; z-index: 1; }
+.orb {
+  display: flex; justify-content: center; align-items: center; gap: 3px;
+  width: 68px; height: 68px; margin: 0 auto 9px; color: var(--tone);
+  border: 1px solid currentColor; border-radius: 50%; position: relative;
+  background: color-mix(in srgb, currentColor 14%, #142025);
+  box-shadow: 0 0 52px color-mix(in srgb, currentColor 19%, transparent);
+  transition: transform .15s;
+}
+.orb::before, .orb::after {
+  content: ''; position: absolute; inset: -9px; border: 1px solid; border-radius: 50%; opacity: .18;
+}
+.orb::after { inset: -19px; opacity: .08; }
+.orb b { width: 3px; background: currentColor; border-radius: 2px; }
+.sound:hover .orb { transform: scale(1.08); }
+.sound[aria-pressed=true] .orb, #play { background: var(--tone); color: #142025; }
+.sound.playing .orb::after { color: var(--tone); animation: ripple 1.6s infinite ease-out; }
+@keyframes ripple { from { transform: scale(.7); opacity: .8; } to { transform: scale(1.5); opacity: 0; } }
+footer { bottom: 22px; justify-content: space-between; pointer-events: none; }
+footer span { text-shadow: 0 1px 4px #000; }
+nav, #focus { border: 1px solid #ffffff26; border-radius: 16px; background: #1b262a; box-shadow: 0 10px 40px #0005; }
+nav { pointer-events: auto; gap: 2px; padding: 3px; }
+nav button, #close { font-size: 22px; }
+#home { font: 13px monospace; width: 56px; }
+#focus { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: min(680px, 82vw); padding: 16px; }
+#focus.above { top: 80px; bottom: auto; }
+#play { width: 76px; font-weight: 650; }
+#close { color: var(--muted); }
+#status { display: block; margin-top: 2px; }
+#wave { position: relative; margin-top: 14px; }
+canvas { width: 100%; height: 56px; display: block; }
+#wave i { position: absolute; inset-block: 0; width: 2px; background: white; }
+body:has(#focus:not([hidden])) footer { display: none; }
+@media (max-width: 620px) {
+  header small, footer span { display: none; }
+  footer { justify-content: end; }
+}
+@media (prefers-reduced-motion: reduce) { .sound.playing .orb::after { animation: none; } }

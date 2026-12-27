@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Studio · Sound map</title>
+<link rel="stylesheet" href="map.css">
+<header>
+  <svg width="30" height="30" viewBox="0 0 30 30" stroke="#c4f49e" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 13v5m6-10v14m6-19v24m6-17v10m6-7v4"/>
+  </svg>
+  <strong>Sound Studio</strong><span>Sound map</span>
+  <small>Prototype · <span id="count"></span> sounds</small>
+</header>
+<main id="map" aria-label="Sound map" tabindex="0">
+  <div id="world"></div>
+</main>
+<footer>
+  <span>Drag to move · Scroll to zoom</span>
+  <nav aria-label="Map controls">
+    <button id="minus" aria-label="Zoom out">−</button>
+    <button id="home" title="Reset view" aria-label="Reset view">100%</button>
+    <button id="plus" aria-label="Zoom in">+</button>
+  </nav>
+</footer>
+<section id="focus" aria-label="Focused sound" hidden>
+  <div class="row">
+    <button id="play">Stop</button>
+    <div><strong id="name"></strong><small id="status" role="status"></small></div>
+    <button id="close" aria-label="Close and stop (Escape)">×</button>
+  </div>
+  <div id="wave"><canvas width="1400" height="112" aria-label="Waveform"></canvas><i></i></div>
+</section>
+<script src="sounds.js"></script>
+<script src="map.js"></script>
+</html>

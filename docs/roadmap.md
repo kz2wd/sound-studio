@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current: concept and interaction design.** No application implemented. The [vision](vision.md) describes the experience; [concepts](concepts.md) defines the vocabulary. The sequence below is proposed, not a frozen backlog.
+**Current: interaction prototype.** Open the [standalone sound map](../prototype/index.html) directly in a browser. Drag to move, scroll to zoom, click a sound to listen and inspect its waveform, then press Escape to stop and dismiss. Try switching sounds without losing your place. Positions and synthesized examples are temporary. The [vision](vision.md) describes the experience; [concepts](concepts.md) defines the vocabulary. The sequence below is proposed, not a frozen backlog.
 
 ## Next experiment — find the hum
 
